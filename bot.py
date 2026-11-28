@@ -1,3 +1,4 @@
+import asyncio
 import html
 import os
 import random
@@ -114,6 +115,9 @@ async def handle_channel_post(update: Update, ctx: ContextTypes.DEFAULT_TYPE):
 def main():
     threading.Thread(target=run_health, daemon=True).start()
     threading.Thread(target=self_ping, daemon=True).start()
+
+    # Python 3.12+ no longer creates a default event loop automatically
+    asyncio.set_event_loop(asyncio.new_event_loop())
 
     app = Application.builder().token(BOT_TOKEN).build()
     app.add_handler(CommandHandler("start", start))
